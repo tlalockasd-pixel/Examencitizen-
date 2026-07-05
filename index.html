@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Ciudadania Coach"/>
+<meta name="theme-color" content="#0b2f6b"/>
+<title>Ciudadania English Coach</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,sans-serif;background:#f0f4fb;color:#222;min-height:100vh;}
+.shell{max-width:640px;margin:0 auto;padding:14px;}
+.hdr{background:linear-gradient(135deg,#0b2f6b,#1565c0);color:white;padding:18px;border-radius:14px;margin-bottom:12px;text-align:center;}
+.hdr h1{font-size:19px;font-weight:800;margin-bottom:3px;}
+.hdr p{font-size:12px;opacity:.85;}
+.tabs{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto;}
+.tab{flex:0 0 auto;padding:9px 12px;border:2px solid #dde3f0;border-radius:10px;background:white;color:#0b2f6b;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.tab.on{background:#0b2f6b;color:white;border-color:#0b2f6b;}
+.page{display:none;}
+.page.on{display:block;}
+.card{background:white;border-radius:12px;padding:16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;background:#dbeafe;color:#1e40af;}
+.badge-g{background:#dcfce7;color:#166534;}
+.badge-r{background:#fee2e2;color:#991b1b;}
+.badge-y{background:#fef9c3;color:#854d0e;}
+.qtxt{font-size:15px;font-weight:700;color:#0b2f6b;line-height:1.5;margin:8px 0;}
+.atxt{background:#f0f7ff;border:2px solid #1a56b0;border-radius:10px;padding:12px;display:none;margin-top:8px;}
+.atxt.show{display:block;}
+.albl{font-size:10px;font-weight:700;color:#1a56b0;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.aval{font-size:15px;color:#0b2f6b;font-weight:700;line-height:1.4;}
+.ahint{font-size:12px;color:#555;margin-top:5px;line-height:1.4;}
+.btn{padding:10px 14px;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-block;text-align:center;transition:opacity .15s;}
+.btn:active{opacity:.75;}
+.bp{background:#0b2f6b;color:white;}
+.bo{background:white;color:#0b2f6b;border:2px solid #0b2f6b;}
+.bg{background:#16a34a;color:white;}
+.br{background:#dc2626;color:white;}
+.by{background:#ca8a04;color:white;}
+.bfw{width:100%;text-align:center;}
+.brow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+.spk{background:#1565c0;color:white;border:none;border-radius:50%;width:38px;height:38px;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.spk:active{opacity:.75;}
+.pbar{background:#e2e8f0;border-radius:99px;height:6px;margin:8px 0;}
+.pfill{background:#0b2f6b;border-radius:99px;height:100%;transition:width .3s;}
+.opt{padding:11px 13px;border:2px solid #e2e8f0;border-radius:9px;margin-bottom:7px;cursor:pointer;font-size:14px;font-weight:600;color:#333;display:block;width:100%;text-align:left;background:white;}
+.opt:active{background:#f0f7ff;}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#166534;}
+.opt.no{background:#fee2e2;border-color:#dc2626;color:#991b1b;}
+.circle{width:100px;height:100px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 12px;font-weight:800;}
+.cpass{background:#dcfce7;border:4px solid #16a34a;color:#166534;}
+.cfail{background:#fee2e2;border:4px solid #dc2626;color:#991b1b;}
+.cnum{font-size:26px;}
+.clbl{font-size:10px;}
+.fc{background:#0b2f6b;border-radius:16px;padding:26px 20px;text-align:center;color:white;min-height:180px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;margin-bottom:10px;}
+.fc.flip{background:#166534;}
+.fchint{font-size:10px;opacity:.7;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;}
+.fctxt{font-size:16px;font-weight:700;line-height:1.5;}
+.fctap{font-size:10px;opacity:.6;margin-top:12px;}
+.sinp{width:100%;padding:10px 12px;border:2px solid #e2e8f0;border-radius:9px;font-size:14px;margin-bottom:10px;outline:none;}
+.sinp:focus{border-color:#1a56b0;}
+.catf{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.catb{padding:5px 10px;border:1.5px solid #e2e8f0;border-radius:20px;background:white;font-size:11px;font-weight:600;color:#555;cursor:pointer;}
+.catb.on{background:#0b2f6b;color:white;border-color:#0b2f6b;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;}
+.sbox{background:white;border-radius:10px;padding:8px 4px;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.06);}
+.sn{font-size:17px;font-weight:800;color:#0b2f6b;}
+.sl{font-size:8px;color:#888;text-transform:uppercase;margin-top:1px;}
+.litem{background:white;border-radius:10px;padding:12px;margin-bottom:7px;box-shadow:0 1px 5px rgba(0,0,0,.06);}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;}
+.prog{font-size:12px;color:#888;font-weight:600;}
+/* Interview */
+.msg{padding:12px 14px;border-radius:12px;margin-bottom:8px;max-width:90%;font-size:14px;line-height:1.5;}
+.msg-off{background:#e8edf5;color:#1a2a4a;align-self:flex-start;border-bottom-left-radius:4px;}
+.msg-usr{background:#0b2f6b;color:white;align-self:flex-end;margin-left:auto;border-bottom-right-radius:4px;}
+.chat{display:flex;flex-direction:column;gap:6px;min-height:200px;max-height:340px;overflow-y:auto;padding:4px 0;margin-bottom:10px;}
+.inp-row{display:flex;gap:6px;}
+.tinp{flex:1;padding:10px 12px;border:2px solid #e2e8f0;border-radius:9px;font-size:14px;outline:none;}
+.tinp:focus{border-color:#1a56b0;}
+/* Process steps */
+.step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;}
+.step-num{background:#0b2f6b;color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;}
+.step-body{flex:1;}
+.step-title{font-size:14px;font-weight:800;color:#0b2f6b;margin-bottom:3px;}
+.step-desc{font-size:13px;color:#444;line-height:1.5;}
+.step-tip{font-size:12px;color:#1565c0;background:#eff6ff;padding:6px 10px;border-radius:7px;margin-top:5px;border-left:3px solid #1565c0;}
+/* Score table */
+.stbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}
+.stbl th{background:#0b2f6b;color:white;padding:8px;text-align:left;font-size:11px;}
+.stbl td{padding:8px;border-bottom:1px solid #e2e8f0;}
+.stbl tr:nth-child(even) td{background:#f8fafc;}
+.hidden{display:none;}
+.ver-sel{display:flex;gap:8px;margin-bottom:12px;}
+.vbtn{flex:1;padding:12px 8px;border:2px solid #e2e8f0;border-radius:10px;background:white;text-align:center;cursor:pointer;}
+.vbtn.on{border-color:#0b2f6b;background:#eff6ff;}
+.vbtn-title{font-size:13px;font-weight:800;color:#0b2f6b;}
+.vbtn-sub{font-size:10px;color:#888;margin-top:2px;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="hdr">
+  <div style="font-size:24px;margin-bottom:5px">🇺🇸</div>
+  <h1>Ciudadania English Coach</h1>
+  <p>Preparacion completa para el examen de ciudadania americana</p>
+</div>
+
+<div class="stats">
+  <div class="sbox"><div class="sn" id="st1">0</div><div class="sl">Aprendidas</div></div>
+  <div class="sbox"><div class="sn" id="st2">-</div><div class="sl">Pendientes</div></div>
+  <div class="sbox"><div class="sn" id="st3">-</div><div class="sl">Ultimo exam</div></div>
+  <div class="sbox"><div class="sn" id="st4">-</div><div class="sl">Calificacion</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="showTab('practice')">📚 Practica</button>
+  <button class="tab" onclick="showTab('flash')">🃏 Tarjetas</button>
+  <button class="tab" onclick="showTab('exam')">📝 Examen</button>
+  <button class="tab" onclick="showTab('interview')">🎤 Entrevista</button>
+  <button class="tab" onclick="showTab('process')">📋 Proceso</button>
+  <button class="tab" onclick="showTab('list')">🔍 Lista</button>
+</div>
+
+<!-- PRACTICE -->
+<div id="practice" class="page on">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span id="pr-cat" class="badge">Democracia</span>
+      <span id="pr-ver" class="badge badge-y">2008</span>
+    </div>
+    <div id="pr-num" style="font-size:11px;color:#aaa;margin-bottom:2px">Pregunta #1</div>
+    <div id="pr-q" class="qtxt"></div>
+    <div class="pbar"><div class="pfill" id="pr-bar" style="width:1%"></div></div>
+    <div class="brow">
+      <button class="spk" onclick="spk(document.getElementById('pr-q').innerText)">🔊</button>
+      <button class="btn bp" id="pr-abtn" onclick="toggleAns()">Ver respuesta</button>
+      <button class="btn bo" id="pr-lbtn" onclick="toggleLearnedCur()">Marcar</button>
+    </div>
+    <div class="atxt" id="pr-ans">
+      <div class="albl">Respuesta correcta</div>
+      <div class="aval" id="pr-a"></div>
+      <div class="ahint" id="pr-a2"></div>
+      <div class="brow" style="margin-top:8px">
+        <button class="spk" onclick="spk(document.getElementById('pr-a').innerText)">🔊</button>
+        <span style="font-size:12px;color:#888">Escuchar respuesta</span>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn bo" style="font-size:12px;padding:8px 12px" onclick="prPrev()">Ant</button>
+      <button class="btn bp" style="font-size:12px;padding:8px 12px" onclick="prRand()">Aleatoria</button>
+      <button class="btn bo" style="font-size:12px;padding:8px 12px" onclick="prNext()">Sig</button>
+    </div>
+  </div>
+  <div style="margin-bottom:10px">
+    <div style="font-size:11px;color:#888;margin-bottom:6px;font-weight:700">FILTRAR POR VERSION:</div>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <button class="btn bo" style="font-size:11px;padding:6px 10px" id="vf-all" onclick="setVerFilter('all')">Todas</button>
+      <button class="btn bo" style="font-size:11px;padding:6px 10px" id="vf-2008" onclick="setVerFilter('2008')">Solo 2008</button>
+      <button class="btn bo" style="font-size:11px;padding:6px 10px" id="vf-2025" onclick="setVerFilter('2025')">Solo 2025</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARD -->
+<div id="flash" class="page">
+  <div class="fc" id="fc-card" onclick="flipFC()">
+    <div class="fchint" id="fc-hint">Pregunta</div>
+    <div class="fctxt" id="fc-txt"></div>
+    <div class="fctap">Toca para voltear</div>
+  </div>
+  <div style="text-align:center;margin-bottom:10px">
+    <button class="spk" onclick="spk(document.getElementById('fc-txt').innerText)">🔊</button>
+  </div>
+  <div class="nav">
+    <button class="btn bo" style="font-size:12px;padding:8px 12px" onclick="fcPrev()">Anterior</button>
+    <span class="prog" id="fc-prog">1 / 128</span>
+    <button class="btn bp" style="font-size:12px;padding:8px 12px" onclick="fcNext()">Siguiente</button>
+  </div>
+  <div class="pbar" style="margin-top:10px"><div class="pfill" id="fc-bar" style="width:1%"></div></div>
+</div>
+
+<!-- EXAM -->
+<div id="exam" class="page">
+  <!-- Start screen -->
+  <div id="ex-start" class="card" style="text-align:center">
+    <div style="font-size:38px;margin-bottom:10px">📝</div>
+    <div style="font-size:18px;font-weight:800;color:#0b2f6b;margin-bottom:10px">Modo Examen</div>
+    <div style="font-size:13px;font-weight:700;color:#444;margin-bottom:14px">Selecciona el tipo de examen:</div>
+    <div class="ver-sel">
+      <div class="vbtn on" id="ex-v1" onclick="selExVer('2008')">
+        <div class="vbtn-title">Version 2008</div>
+        <div class="vbtn-sub">10 preguntas<br>6 correctas para pasar</div>
+      </div>
+      <div class="vbtn" id="ex-v2" onclick="selExVer('2025')">
+        <div class="vbtn-title">Version 2025</div>
+        <div class="vbtn-sub">20 preguntas<br>12 correctas para pasar</div>
+      </div>
+      <div class="vbtn" id="ex-v3" onclick="selExVer('full')">
+        <div class="vbtn-title">Repaso Total</div>
+        <div class="vbtn-sub">Todas las preguntas<br>Calificacion final</div>
+      </div>
+    </div>
+    <div id="ex-prev-score" style="margin:10px 0;font-size:12px;color:#1565c0;display:none"></div>
+    <button class="btn bp bfw" style="font-size:15px;padding:13px;margin-top:6px" onclick="startExam()">Comenzar examen</button>
+  </div>
+  <!-- Question -->
+  <div id="ex-q" class="card hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span id="ex-cat" class="badge">cat</span>
+      <span class="prog" id="ex-prog">1/10</span>
+    </div>
+    <div class="pbar"><div class="pfill" id="ex-bar" style="width:10%"></div></div>
+    <div id="ex-qtxt" class="qtxt"></div>
+    <div id="ex-opts"></div>
+    <div id="ex-fb" class="hidden" style="padding:10px;border-radius:9px;margin-top:8px;font-size:13px;font-weight:700;line-height:1.5"></div>
+    <div id="ex-nxt" class="hidden" style="margin-top:10px">
+      <button class="btn bp bfw" id="ex-nxt-btn" onclick="exNext()">Siguiente</button>
+    </div>
+  </div>
+  <!-- Result -->
+  <div id="ex-result" class="card hidden" style="text-align:center">
+    <div class="circle" id="ex-circ">
+      <div class="cnum" id="ex-sn">-</div>
+      <div class="clbl" id="ex-sl">-</div>
+    </div>
+    <div id="ex-pct" style="font-size:24px;font-weight:800;margin-bottom:6px"></div>
+    <div id="ex-msg" style="font-size:13px;color:#555;margin-bottom:14px"></div>
+    <div id="ex-breakdown" style="margin-bottom:12px"></div>
+    <div id="ex-review"></div>
+    <button class="btn bp bfw" style="margin-top:12px" onclick="resetExam()">Repetir examen</button>
+  </div>
+</div>
+
+<!-- INTERVIEW SIMULATOR -->
+<div id="interview" class="page">
+  <div class="card" style="margin-bottom:10px">
+    <div style="font-size:14px;font-weight:800;color:#0b2f6b;margin-bottom:6px">Simulador de Entrevista USCIS</div>
+    <div style="font-size:12px;color:#555;line-height:1.6;margin-bottom:10px">
+      Practica como si fuera el oficial real. El oficial te pregunta, tu respondes. Despues compara con la respuesta correcta.
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+      <button class="btn bo" style="font-size:11px;padding:6px 10px" onclick="startInterview('civics')">Civismo</button>
+      <button class="btn bo" style="font-size:11px;padding:6px 10px" onclick="startInterview('n400')">N-400</button>
+      <button class="btn bo" style="font-size:11px;padding:6px 10px" onclick="startInterview('english')">Ingles</button>
+      <button class="btn bp" style="font-size:11px;padding:6px 10px" onclick="startInterview('full')">Entrevista Completa</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="chat" id="chat-box"></div>
+    <div id="int-answer-box" class="hidden">
+      <div id="int-q-display" style="font-size:13px;color:#0b2f6b;font-weight:700;margin-bottom:8px;padding:8px;background:#f0f7ff;border-radius:8px"></div>
+      <div id="int-opts-box"></div>
+      <div id="int-feedback" class="hidden" style="padding:10px;border-radius:9px;margin:8px 0;font-size:13px;font-weight:700"></div>
+      <div class="brow">
+        <button class="btn bp" id="int-next-btn" onclick="intNext()" style="display:none">Siguiente pregunta</button>
+        <button class="spk" id="int-spk-btn" onclick="spkCurrent()">🔊</button>
+      </div>
+    </div>
+    <div id="int-start-msg" style="text-align:center;padding:20px;color:#aaa;font-size:13px">
+      Selecciona un tipo de entrevista para comenzar
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div id="process" class="page">
+  <div class="card">
+    <div style="font-size:16px;font-weight:800;color:#0b2f6b;margin-bottom:4px">El Proceso de Ciudadania</div>
+    <div style="font-size:12px;color:#888;margin-bottom:14px">Guia completa paso a paso - USCIS 2025</div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Verificar Elegibilidad</div>
+        <div class="step-desc">Debes tener residencia permanente (green card) por al menos 5 anos (3 anos si estas casado con ciudadano americano). Debes haber vivido en los EE.UU. los ultimos 30 meses.</div>
+        <div class="step-tip">Tip: Tambien debes ser mayor de 18 anos y tener buen caracter moral.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Llenar el Formulario N-400</div>
+        <div class="step-desc">La Solicitud de Naturalizacion. Se llena en linea en uscis.gov o en papel. Costo actual: $760 dolares (incluye biometria). Puedes pedir exencion de pago si tienes bajos recursos.</div>
+        <div class="step-tip">Tip: Si presentaste tu N-400 antes del 20 oct 2025, tomas el examen de 100 preguntas (version 2008). Si lo presentaste despues, tomas el de 128 preguntas (version 2025).</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Cita de Biometria</div>
+        <div class="step-desc">USCIS te enviara una cita para tomar tus huellas digitales, foto y firma. Generalmente en un Application Support Center (ASC) cerca de tu casa.</div>
+        <div class="step-tip">Tip: Lleva tu carta de cita y tu green card. Llega 15 minutos antes.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">La Entrevista con USCIS</div>
+        <div class="step-desc">Un oficial revisara tu N-400 contigo, comprobara tu ingles y tomara el examen de civismo. La entrevista dura aprox 20-30 minutos. Ahora el oficial pregunta TODAS las preguntas del Parte 9 del N-400.</div>
+        <div class="step-tip">Tip: Lleva tu green card, pasaporte, licencia de manejar y cualquier documento de viaje de los ultimos 5 anos.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">El Examen de Civismo</div>
+        <div class="step-desc">Version 2008: hasta 10 preguntas, necesitas 6 correctas. Version 2025: hasta 20 preguntas, necesitas 12 correctas. El oficial para de preguntar cuando ya pasaste o ya reprobaste.</div>
+        <div class="step-tip">Tip: Si tienes 65 anos o mas y has sido residente por 20+ anos, solo estudias 20 preguntas marcadas con asterisco.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <div class="step-title">Prueba de Ingles</div>
+        <div class="step-desc">Tres partes: hablar (durante toda la entrevista), leer (1 de 3 oraciones correctamente) y escribir (1 de 3 oraciones correctamente).</div>
+        <div class="step-tip">Tip: Practica leer y escribir oraciones civicas como "The President lives in the White House" o "Citizens have the right to vote".</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <div class="step-title">Decision de USCIS</div>
+        <div class="step-desc">Si apruebas: recibiras carta para la ceremonia de juramente. Si necesitas mas tiempo: podran darte una segunda oportunidad. Si repruebas: podras repetir el examen de civismo en 60-90 dias.</div>
+        <div class="step-tip">Tip: El tiempo total del proceso (desde N-400 hasta ceremonia) es tipicamente 8-14 meses segun la oficina.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">8</div>
+      <div class="step-body">
+        <div class="step-title">Ceremonia de Juramento</div>
+        <div class="step-desc">El ultimo paso. Juras lealtad a los Estados Unidos y renuncias a lealtad a otros paises. Recibes tu Certificado de Naturalizacion (Formulario N-550). Ya eres ciudadano americano.</div>
+        <div class="step-tip">Tip: Con el certificado puedes solicitar tu pasaporte americano inmediatamente.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:800;color:#0b2f6b;margin-bottom:10px">Comparacion de Versiones del Examen</div>
+    <table class="stbl">
+      <tr><th>Aspecto</th><th>Version 2008</th><th>Version 2025</th></tr>
+      <tr><td>Preguntas totales</td><td>100</td><td>128</td></tr>
+      <tr><td>Preguntas en entrevista</td><td>Hasta 10</td><td>Hasta 20</td></tr>
+      <tr><td>Para aprobar</td><td>6 correctas</td><td>12 correctas</td></tr>
+      <tr><td>Para reprobar</td><td>5 incorrectas</td><td>9 incorrectas</td></tr>
+      <tr><td>Porcentaje minimo</td><td>60%</td><td>60%</td></tr>
+      <tr><td>Aplica si N-400</td><td>Antes 20/oct/2025</td><td>Despues 20/oct/2025</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:800;color:#0b2f6b;margin-bottom:10px">Documentos que Necesitas</div>
+    <div id="docs-list"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:800;color:#0b2f6b;margin-bottom:10px">Frases de Ingles para la Entrevista</div>
+    <div id="phrases-list"></div>
+  </div>
+</div>
+
+<!-- LIST -->
+<div id="list" class="page">
+  <input class="sinp" id="srch" placeholder="Buscar pregunta o numero..." oninput="filterList()"/>
+  <div class="catf" id="cat-btns"></div>
+  <div style="display:flex;gap:6px;margin-bottom:8px">
+    <button class="catb on" id="lv-all" onclick="setListVer('all')">Todas (128)</button>
+    <button class="catb" id="lv-2008" onclick="setListVer('2008')">Version 2008</button>
+    <button class="catb" id="lv-2025" onclick="setListVer('2025')">Solo 2025</button>
+  </div>
+  <div id="list-count" style="font-size:12px;color:#888;margin-bottom:8px">128 preguntas</div>
+  <div id="list-items"></div>
+</div>
+
+</div><!-- end shell -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// BASE DE DATOS COMPLETA - 128 PREGUNTAS USCIS 2025
+// v=1: solo version 2008 (100 preguntas originales)
+// v=2: nuevas en version 2025
+// ═══════════════════════════════════════════════════════════════════
+var QS = [
+// PRINCIPIOS DE DEMOCRACIA
+{n:1,v:1,cat:"Democracia",q:"What is the supreme law of the land?",a:"The Constitution",a2:"La Constitucion es la ley suprema del pais."},
+{n:2,v:1,cat:"Democracia",q:"What does the Constitution do?",a:"Sets up the government and protects basic rights of Americans",a2:"Establece el gobierno y protege los derechos basicos de los americanos."},
+{n:3,v:1,cat:"Democracia",q:"The idea of self-government is in the first three words of the Constitution. What are these words?",a:"We the People",a2:"Nosotros el Pueblo - We the People."},
+{n:4,v:1,cat:"Democracia",q:"What is an amendment?",a:"A change to the Constitution",a2:"Una enmienda es un cambio a la Constitucion."},
+{n:5,v:1,cat:"Democracia",q:"What do we call the first ten amendments to the Constitution?",a:"The Bill of Rights",a2:"La Declaracion de Derechos - Bill of Rights."},
+{n:6,v:1,cat:"Derechos",q:"What is one right or freedom from the First Amendment?",a:"Speech, religion, assembly, press, or petition the government",a2:"Libertad de expresion, religion, reunion, prensa o peticion al gobierno."},
+{n:7,v:1,cat:"Derechos",q:"How many amendments does the Constitution have?",a:"Twenty-seven (27)",a2:"La Constitucion tiene 27 enmiendas."},
+{n:8,v:1,cat:"Democracia",q:"What did the Declaration of Independence do?",a:"Announced our independence from Great Britain",a2:"Anuncio la independencia de Gran Bretana en 1776."},
+{n:9,v:1,cat:"Democracia",q:"What are two rights in the Declaration of Independence?",a:"Life and liberty",a2:"Vida, libertad y la busqueda de la felicidad."},
+{n:10,v:1,cat:"Derechos",q:"What is freedom of religion?",a:"You can practice any religion, or not practice a religion",a2:"Puedes practicar cualquier religion, o ninguna."},
+// SISTEMA DE GOBIERNO
+{n:11,v:1,cat:"Gobierno",q:"What is the economic system in the United States?",a:"Capitalist economy",a2:"La economia capitalista o de libre mercado."},
+{n:12,v:1,cat:"Gobierno",q:"What is the rule of law?",a:"Everyone must follow the law. Leaders must obey the law.",a2:"Todos deben seguir la ley, incluyendo los lideres."},
+{n:13,v:1,cat:"Gobierno",q:"Name one branch or part of the government.",a:"Congress, President, or the courts",a2:"Las tres ramas: Congreso, Presidente y las cortes."},
+{n:14,v:1,cat:"Gobierno",q:"What stops one branch of government from becoming too powerful?",a:"Checks and balances",a2:"El sistema de controles y balances."},
+{n:15,v:1,cat:"Gobierno",q:"Who is in charge of the executive branch?",a:"The President",a2:"El Presidente esta a cargo de la rama ejecutiva."},
+{n:16,v:1,cat:"Congreso",q:"Who makes federal laws?",a:"Congress",a2:"El Congreso hace las leyes federales."},
+{n:17,v:1,cat:"Congreso",q:"What are the two parts of the U.S. Congress?",a:"The Senate and House of Representatives",a2:"El Senado y la Camara de Representantes."},
+{n:18,v:1,cat:"Congreso",q:"How many U.S. Senators are there?",a:"One hundred (100)",a2:"Hay 100 senadores en el Senado."},
+{n:19,v:1,cat:"Congreso",q:"We elect a U.S. Senator for how many years?",a:"Six (6) years",a2:"Los senadores sirven por 6 anos."},
+{n:20,v:1,cat:"Congreso",q:"Who is one of your state's U.S. Senators now?",a:"Answers will vary by state",a2:"Depende de tu estado. Busca en congress.gov."},
+{n:21,v:1,cat:"Congreso",q:"The House of Representatives has how many voting members?",a:"Four hundred thirty-five (435)",a2:"La Camara tiene 435 miembros con voto."},
+{n:22,v:1,cat:"Congreso",q:"We elect a U.S. Representative for how many years?",a:"Two (2) years",a2:"Los representantes sirven por 2 anos."},
+{n:23,v:1,cat:"Congreso",q:"Name your U.S. Representative.",a:"Answers will vary by district",a2:"Depende de tu distrito. Busca en house.gov."},
+{n:24,v:1,cat:"Congreso",q:"Why do some states have more Representatives than other states?",a:"Because of the state's population",a2:"Mas poblacion = mas representantes."},
+{n:25,v:1,cat:"Presidente",q:"We elect a President for how many years?",a:"Four (4) years",a2:"El Presidente sirve un periodo de 4 anos."},
+{n:26,v:1,cat:"Presidente",q:"In what month do we vote for President?",a:"November",a2:"Votamos para presidente en noviembre."},
+{n:27,v:1,cat:"Presidente",q:"What is the name of the President of the United States now?",a:"Donald Trump",a2:"Donald Trump es el presidente actual (desde enero 2025)."},
+{n:28,v:1,cat:"Presidente",q:"What is the name of the Vice President now?",a:"JD Vance",a2:"JD Vance es el vicepresidente actual (desde enero 2025)."},
+{n:29,v:1,cat:"Presidente",q:"If the President can no longer serve, who becomes President?",a:"The Vice President",a2:"El Vicepresidente toma el cargo automaticamente."},
+{n:30,v:1,cat:"Presidente",q:"If both the President and Vice President can no longer serve, who becomes President?",a:"The Speaker of the House",a2:"El Presidente de la Camara de Representantes."},
+{n:31,v:1,cat:"Presidente",q:"Who is the Commander in Chief of the military?",a:"The President",a2:"El Presidente es el Comandante en Jefe de las fuerzas armadas."},
+{n:32,v:1,cat:"Presidente",q:"Who signs bills to become laws?",a:"The President",a2:"El Presidente firma los proyectos de ley."},
+{n:33,v:1,cat:"Presidente",q:"Who vetoes bills?",a:"The President",a2:"El Presidente puede vetar proyectos de ley."},
+{n:34,v:1,cat:"Gobierno",q:"What does the President's Cabinet do?",a:"Advises the President",a2:"El Gabinete asesora al Presidente."},
+{n:35,v:1,cat:"Gobierno",q:"What are two Cabinet-level positions?",a:"Secretary of State and Secretary of Defense",a2:"Secretario de Estado y Secretario de Defensa, entre otros."},
+{n:36,v:1,cat:"Cortes",q:"What does the judicial branch do?",a:"Reviews laws, explains laws, and resolves disputes",a2:"Revisa las leyes, las explica y resuelve disputas legales."},
+{n:37,v:1,cat:"Cortes",q:"What is the highest court in the United States?",a:"The Supreme Court",a2:"La Corte Suprema es la mas alta corte del pais."},
+{n:38,v:1,cat:"Cortes",q:"How many justices are on the Supreme Court?",a:"Nine (9)",a2:"La Corte Suprema tiene 9 jueces."},
+{n:39,v:1,cat:"Cortes",q:"Who is the Chief Justice of the United States now?",a:"John Roberts",a2:"John Roberts es el Presidente de la Corte Suprema."},
+{n:40,v:1,cat:"Gobierno",q:"Under our Constitution, some powers belong to the federal government. What is one power of the federal government?",a:"To print money, declare war, or create an army",a2:"Imprimir dinero, declarar guerra, crear un ejercito."},
+{n:41,v:1,cat:"Gobierno",q:"Under our Constitution, some powers belong to the states. What is one power of the states?",a:"Provide schooling, provide safety, or give a driver's license",a2:"Educacion, seguridad publica, licencias de conducir."},
+{n:42,v:1,cat:"Gobierno",q:"Who is the Governor of your state now?",a:"Answers will vary by state",a2:"Depende de tu estado. Verifica el nombre actual."},
+{n:43,v:1,cat:"Gobierno",q:"What is the capital of your state?",a:"Answers will vary by state",a2:"Depende de tu estado."},
+{n:44,v:1,cat:"Gobierno",q:"What are the two major political parties in the United States?",a:"Democratic and Republican",a2:"El Partido Democrata y el Partido Republicano."},
+{n:45,v:1,cat:"Gobierno",q:"What is the political party of the President now?",a:"Republican Party",a2:"El presidente actual Donald Trump es republicano."},
+{n:46,v:1,cat:"Congreso",q:"What is the name of the Speaker of the House of Representatives now?",a:"Mike Johnson",a2:"Mike Johnson es el Presidente actual de la Camara."},
+// DERECHOS Y RESPONSABILIDADES
+{n:47,v:1,cat:"Derechos",q:"There are four amendments to the Constitution about who can vote. Describe one of them.",a:"Citizens eighteen and older can vote",a2:"Ciudadanos de 18 anos o mas pueden votar."},
+{n:48,v:1,cat:"Derechos",q:"What is one responsibility that is only for United States citizens?",a:"Serve on a jury or vote in a federal election",a2:"Servir en jurado y votar en elecciones federales."},
+{n:49,v:1,cat:"Derechos",q:"Name one right only for United States citizens.",a:"Vote in a federal election or run for federal office",a2:"Votar en elecciones federales o postularse para cargo federal."},
+{n:50,v:1,cat:"Derechos",q:"What are two rights of everyone living in the United States?",a:"Freedom of expression and freedom of speech",a2:"Libertad de expresion y de palabra, entre otros."},
+{n:51,v:1,cat:"Derechos",q:"What do we show loyalty to when we say the Pledge of Allegiance?",a:"The United States and the flag",a2:"Prometemos lealtad a los EE.UU. y a la bandera."},
+{n:52,v:1,cat:"Derechos",q:"What is one promise you make when you become a United States citizen?",a:"Give up loyalty to other countries",a2:"Renuncias a lealtad a otros paises y juras defender la Constitucion."},
+{n:53,v:1,cat:"Derechos",q:"How old do citizens have to be to vote for President?",a:"Eighteen (18) and older",a2:"Los ciudadanos deben tener 18 anos o mas para votar."},
+{n:54,v:1,cat:"Derechos",q:"What are two ways that Americans can participate in their democracy?",a:"Vote and join a political party",a2:"Votar, unirse a partido politico, contactar representantes."},
+{n:55,v:1,cat:"Derechos",q:"When is the last day you can send in federal income tax forms?",a:"April 15",a2:"El 15 de abril es la fecha limite para declarar impuestos."},
+{n:56,v:1,cat:"Derechos",q:"When must all men register for the Selective Service?",a:"At age eighteen (18)",a2:"Los hombres deben registrarse al cumplir 18 anos."},
+// HISTORIA COLONIAL
+{n:57,v:1,cat:"Historia",q:"What is one reason colonists came to America?",a:"Freedom, political liberty, or religious freedom",a2:"Libertad politica, religiosa y oportunidades economicas."},
+{n:58,v:1,cat:"Historia",q:"Who lived in America before the Europeans arrived?",a:"American Indians",a2:"Los indios americanos - nativos americanos."},
+{n:59,v:1,cat:"Historia",q:"What group of people was taken to America and sold as slaves?",a:"Africans",a2:"Los africanos fueron traidos a America y vendidos como esclavos."},
+{n:60,v:1,cat:"Historia",q:"Why did the colonists fight the British?",a:"Because of high taxes and no self-government",a2:"Por impuestos altos sin representacion y falta de autogobierno."},
+{n:61,v:1,cat:"Historia",q:"Who wrote the Declaration of Independence?",a:"Thomas Jefferson",a2:"Thomas Jefferson redacto la Declaracion de Independencia."},
+{n:62,v:1,cat:"Historia",q:"When was the Declaration of Independence adopted?",a:"July 4, 1776",a2:"El 4 de julio de 1776 - Dia de la Independencia."},
+{n:63,v:1,cat:"Historia",q:"There were 13 original states. Name three.",a:"Virginia, Massachusetts, and New York",a2:"Los 13 estados originales incluyen VA, MA, NY, PA, entre otros."},
+{n:64,v:1,cat:"Historia",q:"What happened at the Constitutional Convention?",a:"The Constitution was written",a2:"Se redacto la Constitucion en 1787."},
+{n:65,v:1,cat:"Historia",q:"When was the Constitution written?",a:"1787",a2:"La Constitucion fue escrita en 1787 en Filadelfia."},
+{n:66,v:1,cat:"Historia",q:"The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.",a:"James Madison, Alexander Hamilton, or John Jay",a2:"Madison, Hamilton y Jay escribieron los Federalist Papers."},
+{n:67,v:1,cat:"Historia",q:"What is one thing Benjamin Franklin is famous for?",a:"U.S. diplomat or oldest member of the Constitutional Convention",a2:"Diplomatico, inventor, escritor y Padre Fundador."},
+{n:68,v:1,cat:"Historia",q:"Who is the Father of Our Country?",a:"George Washington",a2:"George Washington es el Padre de la Patria."},
+{n:69,v:1,cat:"Historia",q:"Who was the first President?",a:"George Washington",a2:"George Washington fue el primer presidente (1789-1797)."},
+{n:70,v:1,cat:"Historia",q:"What territory did the United States buy from France in 1803?",a:"The Louisiana Territory",a2:"La Compra de Luisiana duplico el tamano del pais."},
+{n:71,v:1,cat:"Historia",q:"Name one war fought by the United States in the 1800s.",a:"Civil War, War of 1812, or Mexican-American War",a2:"Guerra Civil, Guerra de 1812, Guerra Mexico-Americana."},
+{n:72,v:1,cat:"Historia",q:"What did the Emancipation Proclamation do?",a:"Freed the slaves",a2:"La Proclamacion de Emancipacion libero a los esclavos en 1863."},
+{n:73,v:1,cat:"Historia",q:"What did Susan B. Anthony do?",a:"Fought for women's rights",a2:"Lucho por los derechos de las mujeres y el derecho al voto."},
+// HISTORIA RECIENTE
+{n:74,v:1,cat:"Historia",q:"Name one war fought by the United States in the 1900s.",a:"World War I, World War II, Korean War, or Vietnam War",a2:"WWI, WWII, Guerra de Corea, Vietnam, Guerra del Golfo."},
+{n:75,v:1,cat:"Historia",q:"Why did the United States enter World War I?",a:"Because Germany attacked U.S. ships",a2:"Alemania ataco barcos americanos y EE.UU. entro en la guerra."},
+{n:76,v:1,cat:"Historia",q:"When did all men and women get the right to vote?",a:"1920",a2:"En 1920 con la 19a Enmienda las mujeres obtuvieron el voto."},
+{n:77,v:1,cat:"Historia",q:"What was the Great Depression?",a:"The worst economic crisis in United States history",a2:"La peor crisis economica en la historia de EE.UU. (1929-1939)."},
+{n:78,v:1,cat:"Historia",q:"When did the United States enter World War II?",a:"After the Japanese attacked Pearl Harbor",a2:"Tras el ataque japones a Pearl Harbor el 7 de diciembre de 1941."},
+{n:79,v:1,cat:"Historia",q:"During World War II, what country did the United States fight?",a:"Japan, Germany, and Italy",a2:"Japon, Alemania e Italia - las Potencias del Eje."},
+{n:80,v:1,cat:"Historia",q:"Before he was President, Eisenhower was a general. What war was he in?",a:"World War II",a2:"Eisenhower fue general supremo aliado en la Segunda Guerra Mundial."},
+{n:81,v:1,cat:"Historia",q:"During the Cold War, what was the main concern of the United States?",a:"Communism",a2:"El principal temor era la expansion del comunismo sovietico."},
+{n:82,v:1,cat:"Historia",q:"What movement tried to end racial discrimination?",a:"Civil rights movement",a2:"El Movimiento de Derechos Civiles de los anos 50 y 60."},
+{n:83,v:1,cat:"Historia",q:"What did Martin Luther King, Jr. do?",a:"Fought for civil rights",a2:"Lucho por los derechos civiles usando la no violencia."},
+{n:84,v:1,cat:"Historia",q:"What major event happened on September 11, 2001?",a:"Terrorists attacked the United States",a2:"Terroristas atacaron el World Trade Center y el Pentagono."},
+{n:85,v:1,cat:"Historia",q:"Name one American Indian tribe in the United States.",a:"Cherokee, Navajo, Sioux, or Apache",a2:"Cherokee, Navajo, Sioux, Apache, entre muchas otras tribus."},
+// GEOGRAFIA
+{n:86,v:1,cat:"Geografia",q:"Name one of the two longest rivers in the United States.",a:"Missouri River or Mississippi River",a2:"El rio Misuri y el rio Misispi son los mas largos de EE.UU."},
+{n:87,v:1,cat:"Geografia",q:"What ocean is on the West Coast of the United States?",a:"Pacific Ocean",a2:"El Oceano Pacifico esta en la Costa Oeste."},
+{n:88,v:1,cat:"Geografia",q:"What ocean is on the East Coast of the United States?",a:"Atlantic Ocean",a2:"El Oceano Atlantico esta en la Costa Este."},
+{n:89,v:1,cat:"Geografia",q:"Name one U.S. territory.",a:"Puerto Rico, Guam, or U.S. Virgin Islands",a2:"Puerto Rico, Guam, Islas Virgenes Americanas, entre otros."},
+{n:90,v:1,cat:"Geografia",q:"Name one state that borders Canada.",a:"Alaska, Maine, Michigan, or New York",a2:"Alaska, Maine, Michigan, Nueva York y otros estados."},
+{n:91,v:1,cat:"Geografia",q:"Name one state that borders Mexico.",a:"California, Arizona, New Mexico, or Texas",a2:"California, Arizona, Nuevo Mexico y Texas."},
+{n:92,v:1,cat:"Geografia",q:"What is the capital of the United States?",a:"Washington D.C.",a2:"Washington D.C. es la capital federal del pais."},
+{n:93,v:1,cat:"Geografia",q:"Where is the Statue of Liberty?",a:"New York Harbor",a2:"La Estatua de la Libertad esta en el puerto de Nueva York."},
+// SIMBOLOS Y FERIADOS
+{n:94,v:1,cat:"Simbolos",q:"Why does the flag have 13 stripes?",a:"Because there were 13 original colonies",a2:"Las 13 rayas representan las 13 colonias originales."},
+{n:95,v:1,cat:"Simbolos",q:"Why does the flag have 50 stars?",a:"Because there is one star for each state",a2:"Hay una estrella por cada uno de los 50 estados."},
+{n:96,v:1,cat:"Simbolos",q:"What is the name of the national anthem?",a:"The Star-Spangled Banner",a2:"El himno nacional se llama The Star-Spangled Banner."},
+{n:97,v:1,cat:"Feriados",q:"What is Independence Day?",a:"July 4th, independence from Great Britain",a2:"El 4 de julio celebra la independencia de Gran Bretana en 1776."},
+{n:98,v:1,cat:"Feriados",q:"Name two national U.S. holidays.",a:"Independence Day and Thanksgiving",a2:"4 de julio, Dia de Accion de Gracias, Memorial Day, etc."},
+{n:99,v:1,cat:"Feriados",q:"When do we celebrate Independence Day?",a:"July 4th",a2:"El 4 de julio de cada ano es el Dia de la Independencia."},
+{n:100,v:1,cat:"Feriados",q:"Name one holiday celebrated in November.",a:"Thanksgiving",a2:"El Dia de Accion de Gracias se celebra en noviembre."},
+// NUEVAS PREGUNTAS VERSION 2025
+{n:101,v:2,cat:"Congreso",q:"How many voting members does the Senate have?",a:"One hundred (100)",a2:"El Senado tiene 100 miembros con derecho a voto."},
+{n:102,v:2,cat:"Congreso",q:"How many voting members does the House of Representatives have?",a:"Four hundred thirty-five (435)",a2:"La Camara de Representantes tiene 435 miembros."},
+{n:103,v:2,cat:"Congreso",q:"Name one power of Congress.",a:"Write laws, declare war, or approve the budget",a2:"El Congreso puede escribir leyes, declarar guerra y aprobar el presupuesto."},
+{n:104,v:2,cat:"Presidente",q:"Name one power of the President.",a:"Signs or vetoes bills, commands the military, or appoints judges",a2:"El Presidente firma o veta leyes, comanda el ejercito y nombra jueces."},
+{n:105,v:2,cat:"Cortes",q:"Name one power of the Supreme Court.",a:"Reviews laws and decides if laws are constitutional",a2:"La Corte Suprema revisa si las leyes son constitucionales."},
+{n:106,v:2,cat:"Gobierno",q:"What is the name of the national legislature of the United States?",a:"Congress",a2:"La legislatura nacional de EE.UU. se llama Congreso."},
+{n:107,v:2,cat:"Gobierno",q:"What are the three branches of government?",a:"Legislative, executive, and judicial",a2:"Rama legislativa (Congreso), ejecutiva (Presidente) y judicial (Cortes)."},
+{n:108,v:2,cat:"Derechos",q:"What is the purpose of the Constitution?",a:"To define the government and protect the rights of Americans",a2:"Definir el gobierno y proteger los derechos de los americanos."},
+{n:109,v:2,cat:"Derechos",q:"What does the First Amendment protect?",a:"Freedom of religion, speech, press, assembly, and petition",a2:"Libertad de religion, expresion, prensa, reunion y peticion."},
+{n:110,v:2,cat:"Derechos",q:"Name one right guaranteed by the Second Amendment.",a:"The right to bear arms",a2:"El derecho a portar armas esta garantizado por la 2a Enmienda."},
+{n:111,v:2,cat:"Historia",q:"Who was President during the Civil War?",a:"Abraham Lincoln",a2:"Abraham Lincoln fue presidente durante la Guerra Civil (1861-1865)."},
+{n:112,v:2,cat:"Historia",q:"What did Abraham Lincoln do?",a:"Freed the slaves and led the United States during the Civil War",a2:"Libero a los esclavos y lidero al pais durante la Guerra Civil."},
+{n:113,v:2,cat:"Historia",q:"What was the main issue of the Civil War?",a:"Slavery",a2:"La esclavitud fue el principal problema que llevo a la Guerra Civil."},
+{n:114,v:2,cat:"Historia",q:"What amendments were made to the Constitution after the Civil War?",a:"The 13th, 14th, and 15th Amendments",a2:"Las enmiendas 13 (abolio esclavitud), 14 (ciudadania) y 15 (voto sin raza)."},
+{n:115,v:2,cat:"Historia",q:"What did the 13th Amendment do?",a:"Abolished slavery",a2:"La 13a Enmienda abolio la esclavitud en 1865."},
+{n:116,v:2,cat:"Historia",q:"What did the 14th Amendment do?",a:"Defined citizenship and equal protection of the laws",a2:"La 14a Enmienda definio la ciudadania y garantizo igual proteccion de la ley."},
+{n:117,v:2,cat:"Historia",q:"What did the 15th Amendment do?",a:"Gave African American men the right to vote",a2:"La 15a Enmienda dio el derecho al voto a los hombres afroamericanos en 1870."},
+{n:118,v:2,cat:"Historia",q:"What is one thing Frederick Douglass is known for?",a:"Fighting for the rights of African Americans and women",a2:"Frederick Douglass fue abolicionista y defensor de los derechos civiles."},
+{n:119,v:2,cat:"Historia",q:"What did the women's suffrage movement do?",a:"Gave women the right to vote",a2:"El movimiento sufragista logro el voto femenino con la 19a Enmienda (1920)."},
+{n:120,v:2,cat:"Historia",q:"Name one leader of the women's rights movement in the 1800s.",a:"Susan B. Anthony or Elizabeth Cady Stanton",a2:"Susan B. Anthony y Elizabeth Cady Stanton lideraron el movimiento sufragista."},
+{n:121,v:2,cat:"Historia",q:"Who was President during World War I?",a:"Woodrow Wilson",a2:"Woodrow Wilson fue presidente durante la Primera Guerra Mundial (1913-1921)."},
+{n:122,v:2,cat:"Historia",q:"Who was President during the Great Depression and World War II?",a:"Franklin Roosevelt",a2:"Franklin D. Roosevelt fue presidente durante la Gran Depresion y la WWII."},
+{n:123,v:2,cat:"Historia",q:"What was the New Deal?",a:"President Roosevelt's programs to help Americans during the Great Depression",a2:"El New Deal fueron programas para ayudar a los americanos durante la Gran Depresion."},
+{n:124,v:2,cat:"Historia",q:"Name one important leader from the Civil Rights movement.",a:"Martin Luther King Jr. or Rosa Parks",a2:"Martin Luther King Jr., Rosa Parks y otros lucharon por los derechos civiles."},
+{n:125,v:2,cat:"Historia",q:"What did Rosa Parks do?",a:"Refused to give up her seat on a bus",a2:"Rosa Parks se nego a ceder su asiento en el autobus en 1955, iniciando un boicot."},
+{n:126,v:2,cat:"Gobierno",q:"What is the highest law in the land?",a:"The Constitution",a2:"La Constitucion es la ley suprema del pais - igual que la pregunta 1."},
+{n:127,v:2,cat:"Derechos",q:"Name one right or freedom that the Constitution protects.",a:"Freedom of speech, religion, or the press",a2:"La Constitucion protege libertad de expresion, religion, prensa y mas."},
+{n:128,v:2,cat:"Geografia",q:"What is the largest state in the United States by area?",a:"Alaska",a2:"Alaska es el estado mas grande por area. California es el mas poblado."}
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// N-400 INTERVIEW QUESTIONS
+// ═══════════════════════════════════════════════════════════════════
+var N400_QS = [
+{q:"What is your full legal name?",tip:"Di tu nombre completo tal como aparece en tus documentos oficiales."},
+{q:"What is your date of birth?",tip:"Responde en formato: Month Day, Year. Ejemplo: March 15, 1985."},
+{q:"Where were you born?",tip:"Di la ciudad y pais donde naciste. Ejemplo: I was born in Mexico City, Mexico."},
+{q:"When did you first come to the United States?",tip:"Di el mes, dia y ano cuando llegaste por primera vez."},
+{q:"How long have you been a permanent resident?",tip:"Calcula los anos desde que obtuviste tu green card."},
+{q:"Are you currently married?",tip:"Yes o No. Si estas casado di: Yes, I am married."},
+{q:"Have you ever claimed to be a U.S. citizen?",tip:"Si nunca lo has hecho, responde: No, I have never claimed to be a U.S. citizen."},
+{q:"Have you ever voted in any U.S. election?",tip:"Si no has votado: No, I have never voted in a U.S. election."},
+{q:"Do you pay your taxes?",tip:"Yes, I pay my federal and state taxes every year."},
+{q:"Have you ever been arrested or committed a crime?",tip:"Si no tienes record criminal: No, I have never been arrested or committed a crime."},
+{q:"Have you ever been a member of the Communist Party?",tip:"No, I have never been a member of the Communist Party."},
+{q:"Are you willing to take the full Oath of Allegiance?",tip:"Yes, I am willing to take the full Oath of Allegiance."},
+{q:"Are you willing to bear arms on behalf of the United States?",tip:"Yes, I am willing to bear arms on behalf of the United States."},
+{q:"Have you traveled outside the United States in the last 5 years?",tip:"Si saliste del pais, menciona los paises y fechas aproximadas."},
+{q:"Do you support the Constitution of the United States?",tip:"Yes, I support and believe in the Constitution of the United States."}
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// ENGLISH READING/WRITING SENTENCES
+// ═══════════════════════════════════════════════════════════════════
+var ENG_SENTENCES = [
+{type:"read",s:"The President lives in the White House.",es:"El Presidente vive en la Casa Blanca."},
+{type:"read",s:"Citizens have the right to vote.",es:"Los ciudadanos tienen el derecho a votar."},
+{type:"read",s:"Congress makes the laws in the United States.",es:"El Congreso hace las leyes en los Estados Unidos."},
+{type:"read",s:"The flag has fifty stars.",es:"La bandera tiene cincuenta estrellas."},
+{type:"read",s:"Abraham Lincoln was the President during the Civil War.",es:"Abraham Lincoln fue el Presidente durante la Guerra Civil."},
+{type:"read",s:"America is the land of freedom.",es:"America es la tierra de la libertad."},
+{type:"write",s:"The President lives in the White House.",es:"El Presidente vive en la Casa Blanca."},
+{type:"write",s:"I want to be a citizen.",es:"Quiero ser ciudadano."},
+{type:"write",s:"The people vote for the President in November.",es:"La gente vota por el Presidente en noviembre."},
+{type:"write",s:"George Washington was the first President.",es:"George Washington fue el primer Presidente."},
+{type:"write",s:"Citizens have the right to vote.",es:"Los ciudadanos tienen el derecho a votar."},
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// STATE & CONFIG
+// ═══════════════════════════════════════════════════════════════════
+var prIdx = 0;
+var prShow = false;
+var prVerFilter = "all";
+var fcIdx = 0;
+var fcFlip = false;
+var learned = [];
+var exVer = "2008";
+var exQs = [];
+var exIdx = 0;
+var exAns = [];
+var activeCat = "Todas";
+var listVer = "all";
+var intMode = "";
+var intQs = [];
+var intIdx = 0;
+
+try { learned = JSON.parse(localStorage.getItem("cec_l") || "[]"); } catch(e) {}
+try {
+  var saved = JSON.parse(localStorage.getItem("cec_score") || "null");
+  if(saved) {
+    document.getElementById("st3").textContent = saved.c + "/" + saved.t;
+    document.getElementById("st4").textContent = saved.pct + "%";
+  }
+} catch(e) {}
+
+function saveL() { try { localStorage.setItem("cec_l", JSON.stringify(learned)); } catch(e) {} }
+function isL(n) { return learned.indexOf(n) >= 0; }
+function toggleL(n) { var i = learned.indexOf(n); if(i>=0) learned.splice(i,1); else learned.push(n); saveL(); updateStats(); }
+
+function updateStats() {
+  document.getElementById("st1").textContent = learned.length;
+  document.getElementById("st2").textContent = QS.length - learned.length;
+}
+
+function spk(txt) {
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = "en-US"; u.rate = 0.82;
+  window.speechSynthesis.speak(u);
+}
+
+function showTab(id) {
+  var ids = ["practice","flash","exam","interview","process","list"];
+  var tabs = document.querySelectorAll(".tab");
+  for(var i=0;i<ids.length;i++){
+    document.getElementById(ids[i]).className = "page" + (ids[i]===id?" on":"");
+    tabs[i].className = "tab" + (ids[i]===id?" on":"");
+  }
+  if(id==="list") { buildCatBtns(); buildList(); }
+  if(id==="flash") updateFC();
+  if(id==="process") buildProcess();
+}
+
+function getPrQs() {
+  var all = QS.filter(function(q){
+    if(prVerFilter==="2008") return q.v===1;
+    if(prVerFilter==="2025") return q.v===2;
+    return true;
+  });
+  return all;
+}
+
+// ── PRACTICE ─────────────────────────────────────────────────────────
+function updatePR() {
+  var qs = getPrQs();
+  if(prIdx >= qs.length) prIdx = 0;
+  var q = qs[prIdx];
+  document.getElementById("pr-cat").textContent = q.cat;
+  document.getElementById("pr-ver").textContent = q.v===1 ? "2008" : "2025";
+  document.getElementById("pr-ver").className = q.v===1 ? "badge badge-y" : "badge badge-g";
+  document.getElementById("pr-num").textContent = "Pregunta #" + q.n + " de " + QS.length;
+  document.getElementById("pr-q").textContent = q.q;
+  document.getElementById("pr-a").textContent = q.a;
+  document.getElementById("pr-a2").textContent = q.a2;
+  document.getElementById("pr-bar").style.width = Math.round((prIdx+1)/qs.length*100) + "%";
+  document.getElementById("pr-ans").className = "atxt" + (prShow?" show":"");
+  document.getElementById("pr-abtn").textContent = prShow ? "Ocultar" : "Ver respuesta";
+  var lb = document.getElementById("pr-lbtn");
+  if(isL(q.n)) { lb.textContent = "Aprendida"; lb.className = "btn bg"; }
+  else { lb.textContent = "Marcar"; lb.className = "btn bo"; }
+}
+
+function setVerFilter(v) {
+  prVerFilter = v;
+  prIdx = 0; prShow = false;
+  var ids = ["vf-all","vf-2008","vf-2025"];
+  var vals = ["all","2008","2025"];
+  for(var i=0;i<ids.length;i++) {
+    document.getElementById(ids[i]).className = "btn bo" + (vals[i]===v?" bp":"");
+    document.getElementById(ids[i]).style.color = vals[i]===v ? "white" : "";
+    document.getElementById(ids[i]).style.background = vals[i]===v ? "#0b2f6b" : "";
+  }
+  updatePR();
+}
+
+function toggleAns() { prShow = !prShow; updatePR(); }
+function prNext() { var qs=getPrQs(); prIdx=(prIdx+1)%qs.length; prShow=false; updatePR(); }
+function prPrev() { var qs=getPrQs(); prIdx=(prIdx-1+qs.length)%qs.length; prShow=false; updatePR(); }
+function prRand() { prIdx=Math.floor(Math.random()*getPrQs().length); prShow=false; updatePR(); }
+function toggleLearnedCur() { toggleL(getPrQs()[prIdx].n); updatePR(); }
+
+// ── FLASHCARD ─────────────────────────────────────────────────────────
+function updateFC() {
+  var q = QS[fcIdx];
+  document.getElementById("fc-card").className = "fc" + (fcFlip?" flip":"");
+  document.getElementById("fc-hint").textContent = fcFlip ? "Respuesta" : "Pregunta";
+  document.getElementById("fc-txt").textContent = fcFlip ? q.a : q.q;
+  document.getElementById("fc-prog").textContent = (fcIdx+1) + " / " + QS.length;
+  document.getElementById("fc-bar").style.width = Math.round((fcIdx+1)/QS.length*100) + "%";
+}
+function flipFC() { fcFlip = !fcFlip; updateFC(); }
+function fcNext() { fcIdx=(fcIdx+1)%QS.length; fcFlip=false; updateFC(); }
+function fcPrev() { fcIdx=(fcIdx-1+QS.length)%QS.length; fcFlip=false; updateFC(); }
+
+// ── EXAM ─────────────────────────────────────────────────────────────
+function selExVer(v) {
+  exVer = v;
+  var ids = ["ex-v1","ex-v2","ex-v3"];
+  var vals = ["2008","2025","full"];
+  for(var i=0;i<3;i++) document.getElementById(ids[i]).className = "vbtn" + (vals[i]===v?" on":"");
+}
+
+function startExam() {
+  var pool;
+  if(exVer==="2008") pool = QS.filter(function(q){return q.v===1;}).sort(function(){return Math.random()-.5;}).slice(0,10);
+  else if(exVer==="2025") pool = QS.slice().sort(function(){return Math.random()-.5;}).slice(0,20);
+  else pool = QS.slice().sort(function(){return Math.random()-.5;}); // ALL questions
+
+  exQs = pool.map(function(q){
+    var wrongs = QS.filter(function(x){return x.n!==q.n;}).sort(function(){return Math.random()-.5;}).slice(0,3).map(function(x){return x.a;});
+    var opts = wrongs.concat([q.a]).sort(function(){return Math.random()-.5;});
+    return {n:q.n,cat:q.cat,q:q.q,a:q.a,a2:q.a2,opts:opts,correct:opts.indexOf(q.a)};
+  });
+  exIdx = 0; exAns = [];
+  document.getElementById("ex-start").className = "card hidden";
+  document.getElementById("ex-result").className = "card hidden";
+  document.getElementById("ex-q").className = "card";
+  showExQ();
+}
+
+function showExQ() {
+  var q = exQs[exIdx];
+  document.getElementById("ex-cat").textContent = q.cat;
+  document.getElementById("ex-prog").textContent = (exIdx+1) + "/" + exQs.length;
+  document.getElementById("ex-bar").style.width = Math.round((exIdx+1)/exQs.length*100)+"%";
+  document.getElementById("ex-qtxt").textContent = q.q;
+  document.getElementById("ex-fb").className = "hidden";
+  document.getElementById("ex-nxt").className = "hidden";
+  var box = document.getElementById("ex-opts");
+  box.innerHTML = "";
+  for(var i=0;i<q.opts.length;i++){
+    var btn = document.createElement("button");
+    btn.className = "opt";
+    btn.textContent = String.fromCharCode(65+i) + ". " + q.opts[i];
+    btn.setAttribute("data-i", i);
+    btn.onclick = function(){ ansEx(parseInt(this.getAttribute("data-i"))); };
+    box.appendChild(btn);
+  }
+}
+
+function ansEx(i) {
+  if(exAns[exIdx] !== undefined) return;
+  exAns[exIdx] = i;
+  var q = exQs[exIdx];
+  var opts = document.getElementById("ex-opts").querySelectorAll(".opt");
+  for(var j=0;j<opts.length;j++){
+    opts[j].onclick = null;
+    if(j===q.correct) opts[j].className = "opt ok";
+    else if(j===i) opts[j].className = "opt no";
+  }
+  var fb = document.getElementById("ex-fb");
+  fb.className = "";
+  var ok = i===q.correct;
+  fb.style.background = ok ? "#dcfce7" : "#fee2e2";
+  fb.style.color = ok ? "#166534" : "#991b1b";
+  fb.textContent = ok ? "Correcto!" : "Incorrecto. Respuesta: " + q.opts[q.correct];
+  document.getElementById("ex-nxt").className = "";
+  var nbt = document.getElementById("ex-nxt-btn");
+  if(exIdx >= exQs.length-1){ nbt.textContent = "Ver resultados"; nbt.onclick = showResult; }
+  else { nbt.textContent = "Siguiente"; nbt.onclick = exNext; }
+}
+
+function exNext() { exIdx++; showExQ(); }
+
+function showResult() {
+  var correct = 0;
+  for(var i=0;i<exAns.length;i++) if(exAns[i]===exQs[i].correct) correct++;
+  var total = exQs.length;
+  var pct = Math.round(correct/total*100);
+  var pass;
+  if(exVer==="full") pass = pct>=60;
+  else if(exVer==="2025") pass = correct>=12;
+  else pass = correct>=6;
+
+  document.getElementById("ex-q").className = "card hidden";
+  document.getElementById("ex-result").className = "card";
+  var circ = document.getElementById("ex-circ");
+  circ.className = "circle " + (pass?"cpass":"cfail");
+  document.getElementById("ex-sn").textContent = correct + "/" + total;
+  document.getElementById("ex-sl").textContent = pass ? "APROBADO" : "REPROBADO";
+  document.getElementById("ex-pct").textContent = pct + "%";
+  document.getElementById("ex-pct").style.color = pass ? "#166534" : "#991b1b";
+  document.getElementById("ex-msg").textContent = pass ? "Felicidades! Estas listo para la entrevista." : "Sigue practicando. Tu puedes lograrlo!";
+
+  // Breakdown by category
+  var catMap = {};
+  for(var i=0;i<exQs.length;i++){
+    var c = exQs[i].cat;
+    if(!catMap[c]) catMap[c]={total:0,correct:0};
+    catMap[c].total++;
+    if(exAns[i]===exQs[i].correct) catMap[c].correct++;
+  }
+  var bd = document.getElementById("ex-breakdown");
+  bd.innerHTML = "";
+  var bdiv = document.createElement("div");
+  bdiv.style.cssText = "margin-bottom:10px;";
+  var bTitle = document.createElement("div");
+  bTitle.style.cssText = "font-size:12px;font-weight:700;color:#0b2f6b;margin-bottom:6px;";
+  bTitle.textContent = "Resultado por categoria:";
+  bdiv.appendChild(bTitle);
+  for(var cat in catMap){
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid #f0f4fb;";
+    var cpct = Math.round(catMap[cat].correct/catMap[cat].total*100);
+    row.innerHTML = "<span style='color:#444'>" + cat + "</span><span style='color:" + (cpct>=60?"#166534":"#991b1b") + ";font-weight:700'>" + catMap[cat].correct + "/" + catMap[cat].total + " (" + cpct + "%)</span>";
+    bdiv.appendChild(row);
+  }
+  bd.appendChild(bdiv);
+
+  // Review
+  var rev = document.getElementById("ex-review");
+  rev.innerHTML = "";
+  var revTitle = document.createElement("div");
+  revTitle.style.cssText = "font-size:12px;font-weight:700;color:#0b2f6b;margin-bottom:6px;";
+  revTitle.textContent = "Revision de respuestas:";
+  rev.appendChild(revTitle);
+  for(var i=0;i<exQs.length;i++){
+    var ok = exAns[i]===exQs[i].correct;
+    var d = document.createElement("div");
+    d.style.cssText = "padding:8px;border-radius:8px;margin-bottom:5px;background:" + (ok?"#f0fdf4":"#fff1f2") + ";";
+    d.innerHTML = "<div style='font-size:11px;font-weight:700;color:" + (ok?"#166534":"#991b1b") + ";margin-bottom:2px'>" + (ok?"Correcto":"Incorrecto") + " #" + exQs[i].n + "</div><div style='font-size:12px;color:#333'>" + exQs[i].q + "</div>" + (!ok?"<div style='font-size:11px;color:#1565c0;margin-top:2px'>Respuesta: " + exQs[i].a + "</div>":"");
+    rev.appendChild(d);
+  }
+
+  try { localStorage.setItem("cec_score", JSON.stringify({c:correct,t:total,pct:pct})); } catch(e){}
+  document.getElementById("st3").textContent = correct+"/"+total;
+  document.getElementById("st4").textContent = pct+"%";
+}
+
+function resetExam() {
+  document.getElementById("ex-result").className = "card hidden";
+  document.getElementById("ex-start").className = "card";
+}
+
+// ── INTERVIEW SIMULATOR ───────────────────────────────────────────────
+function startInterview(mode) {
+  intMode = mode;
+  intIdx = 0;
+  if(mode==="civics") intQs = QS.slice().sort(function(){return Math.random()-.5;}).slice(0,10);
+  else if(mode==="n400") intQs = N400_QS.map(function(q,i){return {n:i+1,q:q.q,a:q.tip,a2:"",cat:"N-400",opts:null};});
+  else if(mode==="english") intQs = ENG_SENTENCES.map(function(s,i){return {n:i+1,q:(s.type==="read"?"Read this sentence: ":"Write this sentence: ")+s.s,a:s.s,a2:s.es,cat:"Ingles",opts:null};});
+  else {
+    // full interview
+    var civics = QS.slice().sort(function(){return Math.random()-.5;}).slice(0,10);
+    var n400 = N400_QS.slice(0,5).map(function(q,i){return {n:i+200,q:q.q,a:q.tip,a2:"",cat:"N-400",opts:null};});
+    var eng = ENG_SENTENCES.slice(0,3).map(function(s,i){return {n:i+300,q:(s.type==="read"?"Read: ":"Write: ")+s.s,a:s.s,a2:s.es,cat:"Ingles",opts:null};});
+    intQs = n400.concat(civics).concat(eng);
+  }
+
+  document.getElementById("int-start-msg").style.display = "none";
+  document.getElementById("int-answer-box").className = "";
+  var chat = document.getElementById("chat-box");
+  chat.innerHTML = "";
+  addMsg("officer", "Good morning! I am Officer Rodriguez from USCIS. Please have a seat. I will be asking you some questions today for your naturalization interview. Are you ready to begin?");
+  showIntQ();
+}
+
+function addMsg(who, text) {
+  var chat = document.getElementById("chat-box");
+  var d = document.createElement("div");
+  d.className = "msg " + (who==="officer"?"msg-off":"msg-usr");
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function showIntQ() {
+  if(intIdx >= intQs.length) { endInterview(); return; }
+  var q = intQs[intIdx];
+  addMsg("officer", q.q);
+  spk(q.q);
+  document.getElementById("int-q-display").textContent = q.q;
+  document.getElementById("int-feedback").className = "hidden";
+
+  var opts = document.getElementById("int-opts-box");
+  opts.innerHTML = "";
+
+  if(q.opts && q.opts.length) {
+    // multiple choice
+    for(var i=0;i<q.opts.length;i++){
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      btn.textContent = String.fromCharCode(65+i) + ". " + q.opts[i];
+      btn.setAttribute("data-a", q.opts[i]);
+      btn.setAttribute("data-correct", q.correct);
+      btn.setAttribute("data-idx", i);
+      btn.onclick = function(){
+        var isok = parseInt(this.getAttribute("data-idx")) === parseInt(this.getAttribute("data-correct"));
+        intAnswer(this.getAttribute("data-a"), isok, q.a);
+        var btns = opts.querySelectorAll(".opt");
+        for(var j=0;j<btns.length;j++){
+          btns[j].onclick=null;
+          if(parseInt(btns[j].getAttribute("data-idx"))===parseInt(this.getAttribute("data-correct"))) btns[j].className="opt ok";
+          else if(btns[j]===this && !isok) btns[j].className="opt no";
+        }
+      };
+      opts.appendChild(btn);
+    }
+  } else {
+    // open answer - show answer button
+    var showBtn = document.createElement("button");
+    showBtn.className = "btn bp";
+    showBtn.textContent = "Ver respuesta sugerida";
+    showBtn.onclick = function(){
+      intAnswer(q.a, true, q.a);
+      showBtn.style.display = "none";
+    };
+    opts.appendChild(showBtn);
+  }
+
+  document.getElementById("int-next-btn").style.display = "none";
+  document.getElementById("int-spk-btn").onclick = function(){ spk(q.q); };
+}
+
+function intAnswer(ans, ok, correct) {
+  addMsg("user", ans);
+  var fb = document.getElementById("int-feedback");
+  fb.className = "";
+  fb.style.background = ok ? "#dcfce7" : "#fee2e2";
+  fb.style.color = ok ? "#166534" : "#991b1b";
+  fb.textContent = ok ? "Muy bien! Respuesta correcta." : "La respuesta correcta es: " + correct;
+  if(intQs[intIdx].a2) {
+    var hint = document.createElement("div");
+    hint.style.cssText = "font-size:11px;color:#555;margin-top:4px;font-weight:400;";
+    hint.textContent = intQs[intIdx].a2;
+    fb.appendChild(hint);
+  }
+  document.getElementById("int-next-btn").style.display = "inline-block";
+}
+
+function intNext() {
+  intIdx++;
+  document.getElementById("int-feedback").className = "hidden";
+  document.getElementById("int-opts-box").innerHTML = "";
+  if(intIdx >= intQs.length) { endInterview(); return; }
+  showIntQ();
+}
+
+function endInterview() {
+  addMsg("officer", "Thank you for your time. The interview is now complete. You will receive a decision by mail. Have a great day!");
+  document.getElementById("int-answer-box").className = "hidden";
+  document.getElementById("int-start-msg").style.display = "block";
+  document.getElementById("int-start-msg").textContent = "Entrevista completada. Selecciona otra para practicar mas.";
+}
+
+function spkCurrent() {
+  if(intIdx < intQs.length) spk(intQs[intIdx].q);
+}
+
+// ── PROCESS PAGE ──────────────────────────────────────────────────────
+function buildProcess() {
+  var docs = [
+    "Green Card (Permanent Resident Card)",
+    "Pasaporte vigente o vencido",
+    "Licencia de manejar",
+    "Historial de viajes: todos los viajes fuera de EE.UU. en los ultimos 5 anos",
+    "Acta de matrimonio (si aplica)",
+    "Acta de divorcio o muerte del conyugue (si aplica)",
+    "Constancias de pago de impuestos (tax returns)",
+    "Carta de cita de USCIS",
+    "Foto de identificacion"
+  ];
+  var dl = document.getElementById("docs-list");
+  if(dl) {
+    dl.innerHTML = "";
+    for(var i=0;i<docs.length;i++){
+      var d = document.createElement("div");
+      d.style.cssText = "padding:8px 0;border-bottom:1px solid #f0f4fb;font-size:13px;color:#333;display:flex;gap:8px;align-items:center;";
+      d.innerHTML = "<span style='color:#0b2f6b;font-weight:700'>✓</span>" + docs[i];
+      dl.appendChild(d);
+    }
+  }
+
+  var phrases = [
+    {e:"I understand the question.", s:"Entiendo la pregunta."},
+    {e:"Could you please repeat that?", s:"Puede repetir eso, por favor?"},
+    {e:"I was born in Mexico.", s:"Naci en Mexico."},
+    {e:"I have been a resident for 5 years.", s:"He sido residente por 5 anos."},
+    {e:"I pay my taxes every year.", s:"Pago mis impuestos cada ano."},
+    {e:"I have never been arrested.", s:"Nunca he sido arrestado."},
+    {e:"I support the Constitution.", s:"Apoyo la Constitucion."},
+    {e:"I am ready for the interview.", s:"Estoy listo para la entrevista."},
+  ];
+  var pl = document.getElementById("phrases-list");
+  if(pl){
+    pl.innerHTML = "";
+    for(var i=0;i<phrases.length;i++){
+      var d = document.createElement("div");
+      d.style.cssText = "padding:9px;background:#f8fafc;border-radius:8px;margin-bottom:6px;";
+      var eng = document.createElement("div");
+      eng.style.cssText = "font-size:14px;font-weight:700;color:#0b2f6b;margin-bottom:2px;";
+      eng.textContent = phrases[i].e;
+      var esp = document.createElement("div");
+      esp.style.cssText = "font-size:12px;color:#888;";
+      esp.textContent = phrases[i].s;
+      var spkb = document.createElement("button");
+      spkb.className = "spk";
+      spkb.style.cssText = "width:32px;height:32px;font-size:13px;float:right;";
+      spkb.textContent = "🔊";
+      spkb.setAttribute("data-txt", phrases[i].e);
+      spkb.onclick = function(){ spk(this.getAttribute("data-txt")); };
+      d.appendChild(spkb);
+      d.appendChild(eng);
+      d.appendChild(esp);
+      pl.appendChild(d);
+    }
+  }
+}
+
+// ── LIST ──────────────────────────────────────────────────────────────
+function setListVer(v) {
+  listVer = v;
+  var ids = ["lv-all","lv-2008","lv-2025"];
+  var vals = ["all","2008","2025"];
+  for(var i=0;i<3;i++) document.getElementById(ids[i]).className = "catb" + (vals[i]===v?" on":"");
+  buildList();
+}
+
+function buildList() {
+  var srch = document.getElementById("srch").value.toLowerCase();
+  var items = document.getElementById("list-items");
+  items.innerHTML = "";
+  var count = 0;
+  for(var i=0;i<QS.length;i++){
+    var q = QS[i];
+    if(activeCat!=="Todas" && q.cat!==activeCat) continue;
+    if(listVer==="2008" && q.v!==1) continue;
+    if(listVer==="2025" && q.v!==2) continue;
+    if(srch && q.q.toLowerCase().indexOf(srch)<0 && q.a.toLowerCase().indexOf(srch)<0 && String(q.n).indexOf(srch)<0) continue;
+    count++;
+    var d = document.createElement("div");
+    d.className = "litem";
+    var top = document.createElement("div");
+    top.style.cssText = "display:flex;justify-content:space-between;align-items:flex-start;gap:8px;";
+    var left = document.createElement("div");
+    left.style.cssText = "flex:1;";
+    var meta = document.createElement("div");
+    meta.style.cssText = "display:flex;align-items:center;gap:5px;margin-bottom:4px;";
+    var catEl = document.createElement("span");
+    catEl.className = "badge";
+    catEl.textContent = q.cat;
+    var numEl = document.createElement("span");
+    numEl.style.cssText = "font-size:10px;color:#aaa;";
+    numEl.textContent = "#" + q.n;
+    var verEl = document.createElement("span");
+    verEl.className = q.v===1 ? "badge badge-y" : "badge badge-g";
+    verEl.style.cssText = "font-size:9px;";
+    verEl.textContent = q.v===1 ? "2008" : "2025";
+    meta.appendChild(catEl);
+    meta.appendChild(numEl);
+    meta.appendChild(verEl);
+    var qt = document.createElement("div");
+    qt.style.cssText = "font-size:14px;font-weight:700;color:#0b2f6b;margin-bottom:4px;line-height:1.4;";
+    qt.textContent = q.q;
+    var at = document.createElement("div");
+    at.style.cssText = "font-size:12px;color:#555;";
+    at.textContent = q.a;
+    left.appendChild(meta);
+    left.appendChild(qt);
+    left.appendChild(at);
+    var right = document.createElement("div");
+    right.style.cssText = "display:flex;flex-direction:column;gap:5px;align-items:center;flex-shrink:0;";
+    var sb = document.createElement("button");
+    sb.className = "spk";
+    sb.style.cssText = "width:34px;height:34px;font-size:13px;";
+    sb.textContent = "🔊";
+    sb.setAttribute("data-q", q.q);
+    sb.onclick = function(){ spk(this.getAttribute("data-q")); };
+    var lb = document.createElement("button");
+    lb.className = "spk";
+    lb.style.cssText = "width:34px;height:34px;font-size:13px;background:" + (isL(q.n)?"#166534":"#64748b") + ";";
+    lb.textContent = isL(q.n) ? "OK" : "+";
+    lb.setAttribute("data-n", q.n);
+    lb.onclick = function(){
+      toggleL(parseInt(this.getAttribute("data-n")));
+      this.style.background = isL(parseInt(this.getAttribute("data-n"))) ? "#166534" : "#64748b";
+      this.textContent = isL(parseInt(this.getAttribute("data-n"))) ? "OK" : "+";
+    };
+    right.appendChild(sb);
+    right.appendChild(lb);
+    top.appendChild(left);
+    top.appendChild(right);
+    d.appendChild(top);
+    items.appendChild(d);
+  }
+  document.getElementById("list-count").textContent = count + " preguntas";
+}
+
+function filterList() { buildList(); }
+
+function buildCatBtns() {
+  var cats = ["Todas","Democracia","Derechos","Gobierno","Congreso","Presidente","Cortes","Historia","Geografia","Simbolos","Feriados"];
+  var el = document.getElementById("cat-btns");
+  el.innerHTML = "";
+  for(var i=0;i<cats.length;i++){
+    var btn = document.createElement("button");
+    btn.className = "catb" + (cats[i]===activeCat?" on":"");
+    btn.textContent = cats[i];
+    btn.setAttribute("data-c", cats[i]);
+    btn.onclick = function(){
+      activeCat = this.getAttribute("data-c");
+      var all = document.querySelectorAll(".catb");
+      for(var j=0;j<all.length;j++) all[j].className = "catb" + (all[j].getAttribute("data-c")===activeCat?" on":"");
+      buildList();
+    };
+    el.appendChild(btn);
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────
+updateStats();
+updatePR();
+updateFC();
+buildCatBtns();
+buildList();
+buildProcess();
+</script>
+</body>
+</html>
